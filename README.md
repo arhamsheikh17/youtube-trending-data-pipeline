@@ -2,7 +2,8 @@
 
 A cloud-native ETL pipeline that ingests YouTube trending video data across 10 regions, transforms it through a medallion architecture (Bronze > Silver > Gold), enforces data quality gates, and produces analytics-ready aggregations — all orchestrated by AWS Step Functions.
 
-![Architecture Diagram](YouTube%20Trending%20Data%20Pipeline.png)
+
+
 
 ---
 
@@ -233,7 +234,7 @@ All Gold tables are stored as Parquet (Snappy compressed), partitioned by `regio
 - **AWS Account** with permissions to create Lambda, Glue, S3, Step Functions, SNS, IAM, Athena, EventBridge, and CloudWatch resources
 - **YouTube Data API v3 key** — obtain from the [Google Cloud Console](https://console.cloud.google.com/apis/credentials)
 - **AWS CLI** configured with appropriate credentials
-- **Python 3.9+**
+- **Python 3.11**
 
 ---
 
@@ -282,7 +283,7 @@ aws sns subscribe --topic-arn <topic-arn> --protocol email --notification-endpoi
 | Variable                | Description                    | Default |
 |-------------------------|--------------------------------|---------|
 | `S3_BUCKET_SILVER`      | Silver S3 bucket name          | —       |
-| `GLUE_DB_SILVER`        | Silver Glue database name      | `yt_pipeline_silver_dev` |
+| `GLUE_DB_SILVER`        | Silver Glue database name      | `yt_pipeline_silver_db` |
 | `SNS_ALERT_TOPIC_ARN`   | SNS topic ARN for alerts       | —       |
 | `DQ_MIN_ROW_COUNT`      | Minimum row count threshold    | `10`    |
 | `DQ_MAX_NULL_PERCENT`   | Maximum null percentage allowed| `5.0`   |
@@ -396,6 +397,8 @@ aws stepfunctions start-execution \
 5. Gold aggregation   → Glue Job: silver_to_gold_analytics
 6. Notification       → SNS success/failure alert
 ```
+### Step Function Output
+<img width="1179" height="679" alt="step-function-success-output" src="https://github.com/user-attachments/assets/f5eb401b-9ea6-4d59-ae96-96933a8301c2" />
 
 Each step includes retry logic (3 attempts with exponential backoff). Failures at any stage trigger SNS notifications with error details.
 
