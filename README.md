@@ -1,6 +1,6 @@
 # YouTube Trending Data Pipeline
 
-A cloud-native ETL pipeline that ingests YouTube trending video data across 10 regions, transforms it through a medallion architecture (Bronze > Silver > Gold), enforces data quality gates, and produces analytics-ready aggregations — all orchestrated by AWS Step Functions.
+A cloud-native ETL pipeline that ingests YouTube trending video data across 10 regions, transforms it through a medallion architecture (Bronze > Silver > Gold), enforces data quality gates, and produces analytics ready aggregations  all orchestrated by AWS Step Functions.
 
 ### Architecture
 <img width="2561" height="1041" alt="yt-data-pipeline-aws drawio" src="https://github.com/user-attachments/assets/9aa9e0a5-f2e2-4eba-88cb-851412e56429" />
